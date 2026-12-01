@@ -127,3 +127,6 @@ section h3 { margin-top: var(--space-10); }
 
 /* Sub-pages: the first h3 after the lead sits closer */
 #submit .lead + h3 { margin-top: var(--space-6); }
+
+.site-footer p + p { margin-top: var(--space-2); }
+.site-footer a { font-size: 1.05rem; }
