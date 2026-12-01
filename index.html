@@ -5,20 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Robots With Nothing to Do · HRI 2027 Workshop</title>
   <meta name="description" content="A half-day, in-person workshop at HRI 2027 (March 8, 2027, Santa Clara, CA) on designing and evaluating non-instrumental robots. Position papers due February 1, 2027.">
+  <meta name="theme-color" content="#f2f8f5">
   <meta property="og:title" content="Robots With Nothing to Do · HRI 2027 Workshop">
   <meta property="og:description" content="A workshop on designing and evaluating non-instrumental robots. March 8, 2027, Santa Clara, CA. Position papers due February 1, 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://non-instrumental-robots.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/mint-nord.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/reveal.js" defer></script>
+  <script src="js/ambient.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Sections">
-      <a class="brand" href="#top">Robots With Nothing to Do</a>
-      <ul>
+    <nav class="navbar" aria-label="Main">
+      <h3 class="site-title"><a href="#top">Robots With Nothing to Do</a></h3>
+      <ul class="nav-links">
         <li><a href="#call">Call</a></li>
         <li><a href="#dates">Dates</a></li>
         <li><a href="#program">Program</a></li>
@@ -30,182 +35,209 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-text">
-        <p class="eyebrow">Workshop at <a href="https://humanrobotinteraction.org/2027/">HRI 2027</a></p>
-        <h1>Robots With Nothing to Do</h1>
-        <p class="subtitle">A Workshop on Designing and Evaluating Non-instrumental Robots</p>
-        <dl class="facts">
-          <div><dt>When</dt><dd>Monday, March 8, 2027 · 9:00–12:30</dd></div>
-          <div><dt>Where</dt><dd>Santa Clara, CA, USA · in person</dd></div>
-          <div><dt>Submit by</dt><dd>February 1, 2027 (AoE)</dd></div>
-        </dl>
-        <p class="actions">
-          <a class="button" href="#submit">How to submit</a>
-          <a class="button ghost" href="#call">Read the call</a>
-        </p>
-      </div>
-      <figure class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 240 220" role="presentation">
-          <ellipse class="shadow" cx="120" cy="196" rx="70" ry="8"/>
-          <g class="bot">
-            <line class="antenna" x1="120" y1="52" x2="120" y2="30"/>
-            <circle class="antenna-tip" cx="120" cy="26" r="6"/>
-            <rect class="body" x="60" y="52" width="120" height="104" rx="34"/>
-            <g class="eyes">
-              <rect x="90" y="92" width="14" height="14" rx="7"/>
-              <rect x="136" y="92" width="14" height="14" rx="7"/>
-            </g>
-            <rect class="foot" x="80" y="156" width="26" height="30" rx="10"/>
-            <rect class="foot" x="134" y="156" width="26" height="30" rx="10"/>
-          </g>
-          <g class="zz">
-            <text x="186" y="60">z</text>
-            <text x="200" y="42">z</text>
-          </g>
-        </svg>
-      </figure>
-    </section>
-
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>HRI usually values a robot for what it does for people, and measures it by task performance, acceptance, or engagement. Yet many robots spend most of their time doing nothing for anyone: a robot vacuum on its dock, a delivery robot between orders. Designers and artists have also long built robots that act for their own sake, from cybernetic art to weak robots that rely on passers-by for help.</p>
-      <p>We call robots that neither complete tasks on a person's behalf nor require a person's response <strong>non-instrumental robots</strong>. They may still matter to the people around them, but as a by-product of their own activity. They may bring strangers together, make busy places restorative, or lead people to look after a robot. They may also take up space and attention without giving enough back. Measured by task success, such a robot can only appear to fail, and HRI has no shared criteria for judging it.</p>
-      <p>This workshop asks how to design non-instrumental robots and how to tell a good one from a bad one. In line with the HRI 2027 theme, <em>Innovative HRI</em>, it explores a new role for robots in everyday life: a robot that does no task for anyone. Together we will draft a public, versioned set of evaluation criteria, grounded in robots designed on site.</p>
-    </section>
-
-    <section id="call" class="section">
-      <h2>Call for papers</h2>
-      <p class="lead">We invite designers, artists, roboticists, and HCI researchers to submit a 2-page position paper on robots that do no task for anyone. Each paper proposes one to three criteria for judging such robots. At the workshop, we use those criteria to design and judge robots together. We highly recommend sharing a robot you made, study, or have designed, but prior work on the topic is not required.</p>
-
-      <h3>Topics of interest</h3>
-      <p>We welcome work of four kinds, and work outside them too:</p>
-      <ul class="topics">
-        <li><span class="tag">A</span><div><strong>Alternative designs:</strong> weak robots, counterfunctional things, ludic robots, slow technology and research products. <em>Example: Okada's Sociable Trash Box, which can only collect trash if passers-by help it.</em></div></li>
-        <li><span class="tag">B</span><div><strong>Robots in real settings:</strong> robots in homes, offices, hospitals, and streets, including robots after retirement or shutdown. <em>Example: families who kept a social robot after its service ended (Zhao &amp; McEwen, 2025).</em></div></li>
-        <li><span class="tag">C</span><div><strong>Art and performance:</strong> cybernetic art, kinetic and robotic installations, performance with robots. <em>Example: Simon Penny's Petit Mal (1989–1995).</em></div></li>
-        <li><span class="tag">D</span><div><strong>Presence and behavior:</strong> ambient and restorative robots, robots that roam alongside people, robotic environments. <em>Example: the Kinetic Butterfly Installation (HRI 2025).</em></div></li>
-      </ul>
-
-      <p>Questions we hope submissions address:</p>
-      <ul>
-        <li>What makes a non-instrumental robot worth having around, and when is it not worth building at all?</li>
-        <li>How should we judge qualities such as presence, calm, curiosity, or care, without falling back on task success or engagement?</li>
-        <li>How do criteria differ between a task robot that is idle between jobs and a robot with no task at all?</li>
-        <li>Where should such a robot stay, how should it move, and when should it stop?</li>
-        <li>Which methods suit these robots: first-person, long-term, ethnographic, research through design, or artistic practice?</li>
-        <li>What do people give such robots (attention, upkeep, care), and what do they get back?</li>
-      </ul>
-
-      <h3 id="submit">What to submit</h3>
-      <p>There are two ways to take part.</p>
-
-      <div class="cards">
-        <article class="card">
-          <h4>1. Position paper <span class="muted">(to attend in person)</span></h4>
-          <p>Up to <strong>2 pages, excluding references</strong>, in the ACM "sigconf" two-column format (US letter, PDF). <a href="https://www.acm.org/publications/proceedings-template">ACM template</a> · <a href="https://www.overleaf.com/latex/templates/acm-conference-proceedings-primary-article-template/wbvnghjbzwpc">Overleaf</a>.</p>
-          <p>Describe your view on and interest in non-instrumental robots, and end with a short <strong>Proposed criteria</strong> section:</p>
-          <ul>
-            <li>One to three criteria, each phrased as an evaluative question. For example: "Does its position spare people from making way for it?"</li>
-            <li>One sentence on when such a robot fails, or is not worth building at all.</li>
-          </ul>
-          <p>Previously published or exhibited work is welcome. Please link to the original.</p>
-        </article>
-        <article class="card">
-          <h4>2. Remote statement <span class="muted">(cannot attend)</span></h4>
-          <p>300 to 500 words offering criteria or a case from your own work. Statements enter the discussion on the day, and their authors may join the post-workshop revision as credited contributors.</p>
-        </article>
-      </div>
-
-      <div class="callout">
-        <h4>Highly recommended: a robot</h4>
-        <p>Please share a robot you made, live with, study, or have designed. It does not need to be built: a sketch or a text description of a design counts, and so does a rough or half-working prototype. Add a photo, sketch, or link to a short video, with up to 1 extra page on what the robot does when no one needs it (a pictorial is fine). These robots become the cases we judge together on the day, so a paper with one helps the workshop most.</p>
-        <p>If you have a built robot, please bring it. It will run quietly around the room during the workshop. Tell us its size and power needs in the submission form. <span class="tba">Size and power limits to be announced.</span> A paper without a robot is still welcome.</p>
-      </div>
-
-      <h3>Review and publication</h3>
-      <ul>
-        <li>Submissions are not anonymized. Two organizers review each one for relevance, diversity of perspective, and whether its criteria can be tried out on site. Length is not a measure of quality.</li>
-        <li>Papers are non-archival. With the authors' consent, accepted papers are posted on this website.</li>
-        <li>At least one author of each accepted position paper must register for the workshop and attend in person.</li>
-      </ul>
-
-      <h3>How to submit</h3>
-      <p>Submit through EasyChair: <span class="tba">submission link coming soon</span>. We expect to accept 10 to 12 position papers and to host up to 30 participants.</p>
-    </section>
-
-    <section id="dates" class="section">
-      <h2>Key dates</h2>
-      <p>All deadlines are 23:59 Anywhere on Earth (AoE).</p>
-      <ol class="timeline">
-        <li><time datetime="2027-02-01">February 1, 2027</time><span>Submission deadline</span></li>
-        <li><time datetime="2027-02-12">February 12, 2027</time><span>Notification of acceptance <em class="muted">(tentative)</em></span></li>
-        <li><time datetime="2027-02-22">February 22, 2027</time><span>Final version for the website <em class="muted">(tentative)</em></span></li>
-        <li><time datetime="2027-03-08">March 8, 2027</time><span>Workshop, half day, at HRI 2027 in Santa Clara</span></li>
-      </ol>
-    </section>
-
-    <section id="program" class="section">
-      <h2>Program</h2>
-      <p>There are no paper presentations. The morning is spent making and sharing. Times are a draft and may shift to match HRI 2027's coffee breaks.</p>
-      <table class="schedule">
-        <thead>
-          <tr><th scope="col">Time</th><th scope="col">Session</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>9:00–9:15</td><td><strong>Opening</strong><br>Goals for the day, and an ice-breaker: name one machine you live with that does nothing for you.</td></tr>
-          <tr><td>9:15–9:40</td><td><strong>Keynote and discussion</strong><br>William Odom, Simon Fraser University.</td></tr>
-          <tr><td>9:40–9:55</td><td><strong>Criteria wall</strong><br>Each author pins up their proposed criteria and states them in about a minute, with no slides. Remote statements go up too.</td></tr>
-          <tr><td>9:55–10:40</td><td><strong>Making</strong><br>Mixed groups of 4 to 5 each draw a setting card, such as the home of a person who lives alone, a shared office, or a hospital waiting area, and build a non-instrumental robot for it from low-fidelity materials.</td></tr>
-          <tr class="break"><td>10:40–11:00</td><td><strong>Coffee and exhibit</strong><br>Submitted robots run around the room alongside the builds in progress.</td></tr>
-          <tr><td>11:00–11:30</td><td><strong>Swap and live with it</strong><br>Each group lives with another group's robot for a while and judges it against the criteria on the wall.</td></tr>
-          <tr><td>11:30–12:05</td><td><strong>Show-and-tell walk</strong><br>The room walks from table to table to see how each robot lived in its setting, then discusses which criteria recur.</td></tr>
-          <tr><td>12:05–12:30</td><td><strong>Synthesis and closing</strong><br>We group the criteria into a first framework and plan the follow-up paper.</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Afterward</h3>
-      <p>We aim to report the criteria and design cases in a paper. Participants who help revise the criteria after the workshop will be invited as co-authors, and every other participant will be acknowledged by name. Either way, within three months we will release the criteria with annotated design cases in a public repository. We will ask for consent before posting photos of anyone's robot, canvas, or model.</p>
-    </section>
-
-    <section id="keynote" class="section">
-      <h2>Keynote</h2>
-      <div class="person-feature">
-        <div class="avatar large" aria-hidden="true">WO</div>
+      <div class="section-content">
         <div>
-          <h3>William Odom</h3>
-          <p class="muted">Simon Fraser University, Everyday Design Studio</p>
-          <p>Will Odom studies slow interaction design and long-term deployments of research products.</p>
-          <p class="tba">Talk title and abstract to be announced.</p>
+          <p class="eyebrow enter">Workshop at <a href="https://humanrobotinteraction.org/2027/">HRI 2027</a></p>
+          <h1 class="enter">Robots With Nothing to Do</h1>
+          <p class="subtitle enter enter-2">A Workshop on Designing and Evaluating Non-instrumental Robots</p>
+          <ul class="spec-list enter enter-3">
+            <li><span class="label">When</span><span>Monday, March 8, 2027, 9:00–12:30</span></li>
+            <li><span class="label">Where</span><span>Santa Clara, CA, USA, in person</span></li>
+            <li><span class="label">Submit by</span><span>February 1, 2027 (AoE)</span></li>
+            <li><span class="label">Keynote</span><span>William Odom</span></li>
+          </ul>
+          <div class="actions enter enter-3">
+            <a class="btn dark" href="#submit">How to submit <span class="arrow">→</span></a>
+            <a class="btn" href="#call">Read the call <span class="arrow">→</span></a>
+          </div>
         </div>
+        <figure class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 240 220" role="presentation">
+            <ellipse class="shadow" cx="120" cy="196" rx="70" ry="8"/>
+            <g class="bot">
+              <line class="antenna" x1="120" y1="52" x2="120" y2="30"/>
+              <circle class="antenna-tip" cx="120" cy="26" r="6"/>
+              <rect class="body" x="60" y="52" width="120" height="104" rx="34"/>
+              <g class="eyes">
+                <rect x="90" y="92" width="14" height="14" rx="7"/>
+                <rect x="136" y="92" width="14" height="14" rx="7"/>
+              </g>
+              <rect class="foot" x="80" y="156" width="26" height="30" rx="10"/>
+              <rect class="foot" x="134" y="156" width="26" height="30" rx="10"/>
+            </g>
+            <g class="zz">
+              <text x="186" y="60">z</text>
+              <text x="200" y="40">z</text>
+            </g>
+          </svg>
+        </figure>
       </div>
     </section>
 
-    <section id="organizers" class="section">
-      <h2>Organizers</h2>
-      <ul class="people">
-        <li><div class="avatar" aria-hidden="true">BW</div><div><strong>Borui Wang</strong><span>Cornell University</span></div></li>
-        <li><div class="avatar" aria-hidden="true">SG</div><div><strong>Serena Ge Guo</strong><span>University of Wisconsin-Madison</span></div></li>
-        <li><div class="avatar" aria-hidden="true">NK</div><div><strong>Nayeon Kwon</strong><span>Cornell University</span></div></li>
-        <li><div class="avatar" aria-hidden="true">QY</div><div><strong>Qi Yang</strong><span>University of Wisconsin-Madison</span></div></li>
-        <li><div class="avatar" aria-hidden="true">DS</div><div><strong>David Sirkin</strong><span>Stanford University</span></div></li>
-        <li><div class="avatar" aria-hidden="true">OB</div><div><strong>Oğuz 'Oz' Buruk</strong><span>Tampere University</span></div></li>
-        <li><div class="avatar" aria-hidden="true">MO</div><div><strong>Michio Okada</strong><span>Chikushi Jogakuen University</span></div></li>
-        <li><div class="avatar" aria-hidden="true">YW</div><div><strong>Yixiao Wang</strong><span>Georgia Institute of Technology</span></div></li>
-        <li><div class="avatar" aria-hidden="true">MH</div><div><strong>Marius Hoggenmüller</strong><span>The University of Sydney</span></div></li>
-        <li><div class="avatar" aria-hidden="true">JP</div><div><strong>James Pierce</strong><span>University of Washington</span></div></li>
-        <li><div class="avatar" aria-hidden="true">MJ</div><div><strong>Malte Jung</strong><span>Cornell University</span></div></li>
-        <li><div class="avatar" aria-hidden="true">KG</div><div><strong>Keith Evan Green</strong><span>Cornell University</span></div></li>
-      </ul>
+    <section id="about">
+      <div class="section-content">
+        <h2>About</h2>
+        <p class="lead">HRI usually values a robot for what it does for people, and measures it by task performance, acceptance, or engagement. Yet many robots spend most of their time doing nothing for anyone: a robot vacuum on its dock, a delivery robot between orders. Designers and artists have also long built robots that act for their own sake, from cybernetic art to weak robots that rely on passers-by for help.</p>
+        <p>We call robots that neither complete tasks on a person's behalf nor require a person's response <strong>non-instrumental robots</strong>. They may still matter to the people around them, but as a by-product of their own activity. They may bring strangers together, make busy places restorative, or lead people to look after a robot. They may also take up space and attention without giving enough back. Measured by task success, such a robot can only appear to fail, and HRI has no shared criteria for judging it.</p>
+        <p>This workshop asks how to design non-instrumental robots and how to tell a good one from a bad one. In line with the HRI 2027 theme, <em>Innovative HRI</em>, it explores a new role for robots in everyday life: a robot that does no task for anyone. Together we will draft a public, versioned set of evaluation criteria, grounded in robots designed on site.</p>
+      </div>
     </section>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Questions? Email Borui Wang at <a href="mailto:bw559@cornell.edu">bw559@cornell.edu</a>.</p>
+    <section id="call">
+      <div class="section-content">
+        <h2>Call for papers</h2>
+        <p class="lead">We invite designers, artists, roboticists, and HCI researchers to submit a 2-page position paper on robots that do no task for anyone. Each paper proposes one to three criteria for judging such robots. At the workshop, we use those criteria to design and judge robots together. We highly recommend sharing a robot you made, study, or have designed, but prior work on the topic is not required.</p>
+
+        <h3>Topics of interest</h3>
+        <p>We welcome work of four kinds, and work outside them too.</p>
+        <div class="decision-list topics">
+          <div class="decision">
+            <h3>Alternative designs</h3>
+            <p>Weak robots, counterfunctional things, ludic robots, slow technology and research products.</p>
+            <p><span class="label">Example</span>Okada's Sociable Trash Box, which can only collect trash if passers-by help it.</p>
+          </div>
+          <div class="decision">
+            <h3>Robots in real settings</h3>
+            <p>Robots in homes, offices, hospitals, and streets, including robots after retirement or shutdown.</p>
+            <p><span class="label">Example</span>Families who kept a social robot after its service ended (Zhao &amp; McEwen, 2025).</p>
+          </div>
+          <div class="decision">
+            <h3>Art and performance</h3>
+            <p>Cybernetic art, kinetic and robotic installations, performance with robots.</p>
+            <p><span class="label">Example</span>Simon Penny's Petit Mal (1989–1995).</p>
+          </div>
+          <div class="decision">
+            <h3>Presence and behavior</h3>
+            <p>Ambient and restorative robots, robots that roam alongside people, robotic environments.</p>
+            <p><span class="label">Example</span>The Kinetic Butterfly Installation (HRI 2025).</p>
+          </div>
+        </div>
+
+        <h3>Questions we hope submissions address</h3>
+        <ul>
+          <li>What makes a non-instrumental robot worth having around, and when is it not worth building at all?</li>
+          <li>How should we judge qualities such as presence, calm, curiosity, or care, without falling back on task success or engagement?</li>
+          <li>How do criteria differ between a task robot that is idle between jobs and a robot with no task at all?</li>
+          <li>Where should such a robot stay, how should it move, and when should it stop?</li>
+          <li>Which methods suit these robots: first-person, long-term, ethnographic, research through design, or artistic practice?</li>
+          <li>What do people give such robots (attention, upkeep, care), and what do they get back?</li>
+        </ul>
+
+        <h3 id="submit">What to submit</h3>
+        <p>There are two ways to take part.</p>
+        <div class="reflection-grid">
+          <div>
+            <h3>Position paper</h3>
+            <p class="note">To attend in person</p>
+            <p>Up to <strong>2 pages, excluding references</strong>, in the ACM "sigconf" two-column format (US letter, PDF). <a href="https://www.acm.org/publications/proceedings-template">ACM template</a> · <a href="https://www.overleaf.com/latex/templates/acm-conference-proceedings-primary-article-template/wbvnghjbzwpc">Overleaf</a></p>
+            <p>Describe your view on and interest in non-instrumental robots, and end with a short <strong>Proposed criteria</strong> section:</p>
+            <ul>
+              <li>One to three criteria, each phrased as an evaluative question. For example: "Does its position spare people from making way for it?"</li>
+              <li>One sentence on when such a robot fails, or is not worth building at all.</li>
+            </ul>
+            <p>Previously published or exhibited work is welcome. Please link to the original.</p>
+          </div>
+          <div>
+            <h3>Remote statement</h3>
+            <p class="note">If you cannot attend</p>
+            <p>300 to 500 words offering criteria or a case from your own work. Statements enter the discussion on the day, and their authors may join the post-workshop revision as credited contributors.</p>
+          </div>
+        </div>
+
+        <div class="aside-rule">
+          <h3>Highly recommended: a robot</h3>
+          <p>Please share a robot you made, live with, study, or have designed. It does not need to be built: a sketch or a text description of a design counts, and so does a rough or half-working prototype. Add a photo, sketch, or link to a short video, with up to 1 extra page on what the robot does when no one needs it (a pictorial is fine). These robots become the cases we judge together on the day, so a paper with one helps the workshop most.</p>
+          <p>If you have a built robot, please bring it. It will run quietly around the room during the workshop. Tell us its size and power needs in the submission form. <span class="tba">Size and power limits to be announced.</span> A paper without a robot is still welcome.</p>
+        </div>
+
+        <h3>Review and publication</h3>
+        <ul>
+          <li>Submissions are not anonymized. Two organizers review each one for relevance, diversity of perspective, and whether its criteria can be tried out on site. Length is not a measure of quality.</li>
+          <li>Papers are non-archival. With the authors' consent, accepted papers are posted on this website.</li>
+          <li>At least one author of each accepted position paper must register for the workshop and attend in person.</li>
+        </ul>
+
+        <h3>How to submit</h3>
+        <p>Submit through EasyChair: <span class="tba">submission link coming soon</span>. We expect to accept 10 to 12 position papers and to host up to 30 participants.</p>
+      </div>
+    </section>
+
+    <section id="dates">
+      <div class="section-content">
+        <h2>Key dates</h2>
+        <p>All deadlines are 23:59 Anywhere on Earth (AoE).</p>
+        <ul class="dated-list">
+          <li><span class="date">Feb 1, 2027</span><p><strong>Submission deadline</strong></p></li>
+          <li><span class="date">Feb 12, 2027</span><p>Notification of acceptance <span class="tentative">(tentative)</span></p></li>
+          <li><span class="date">Feb 22, 2027</span><p>Final version for the website <span class="tentative">(tentative)</span></p></li>
+          <li><span class="date">Mar 8, 2027</span><p><strong>Workshop</strong>, half day, at HRI 2027 in Santa Clara</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="section-content">
+        <h2>Program</h2>
+        <p class="lead">There are no paper presentations. The morning is spent making and sharing.</p>
+        <ul class="dated-list">
+          <li><span class="date">9:00–9:15</span><p><strong>Opening.</strong> Goals for the day, and an ice-breaker: name one machine you live with that does nothing for you.</p></li>
+          <li><span class="date">9:15–9:40</span><p><strong>Keynote and discussion</strong> with William Odom.</p></li>
+          <li><span class="date">9:40–9:55</span><p><strong>Criteria wall.</strong> Each author pins up their proposed criteria and states them in about a minute, with no slides. Remote statements go up too.</p></li>
+          <li><span class="date">9:55–10:40</span><p><strong>Making.</strong> Mixed groups of 4 to 5 each draw a setting card, such as the home of a person who lives alone, a shared office, or a hospital waiting area, and build a non-instrumental robot for it from low-fidelity materials.</p></li>
+          <li><span class="date">10:40–11:00</span><p><strong>Coffee and exhibit.</strong> Submitted robots run around the room alongside the builds in progress.</p></li>
+          <li><span class="date">11:00–11:30</span><p><strong>Swap and live with it.</strong> Each group lives with another group's robot for a while and judges it against the criteria on the wall.</p></li>
+          <li><span class="date">11:30–12:05</span><p><strong>Show-and-tell walk.</strong> The room walks from table to table to see how each robot lived in its setting, then discusses which criteria recur.</p></li>
+          <li><span class="date">12:05–12:30</span><p><strong>Synthesis and closing.</strong> We group the criteria into a first framework and plan the follow-up paper.</p></li>
+        </ul>
+        <p class="note">Times are a draft and may shift to match HRI 2027's coffee breaks.</p>
+
+        <h3>Afterward</h3>
+        <p>We aim to report the criteria and design cases in a paper. Participants who help revise the criteria after the workshop will be invited as co-authors, and every other participant will be acknowledged by name. Either way, within three months we will release the criteria with annotated design cases in a public repository. We will ask for consent before posting photos of anyone's robot, canvas, or model.</p>
+      </div>
+    </section>
+
+    <section id="keynote" class="keynote">
+      <div class="section-content">
+        <h2>Keynote</h2>
+        <h3>William Odom</h3>
+        <p class="subtitle">Simon Fraser University, Everyday Design Studio</p>
+        <p>Will Odom studies slow interaction design and long-term deployments of research products.</p>
+        <p><span class="tba">Talk title and abstract to be announced.</span></p>
+      </div>
+    </section>
+
+    <section id="organizers">
+      <div class="section-content">
+        <h2>Organizers</h2>
+        <ul class="people">
+          <li><strong>Borui Wang</strong><span>Cornell University</span></li>
+          <li><strong>Serena Ge Guo</strong><span>University of Wisconsin-Madison</span></li>
+          <li><strong>Nayeon Kwon</strong><span>Cornell University</span></li>
+          <li><strong>Qi Yang</strong><span>University of Wisconsin-Madison</span></li>
+          <li><strong>David Sirkin</strong><span>Stanford University</span></li>
+          <li><strong>Oğuz 'Oz' Buruk</strong><span>Tampere University</span></li>
+          <li><strong>Michio Okada</strong><span>Chikushi Jogakuen University</span></li>
+          <li><strong>Yixiao Wang</strong><span>Georgia Institute of Technology</span></li>
+          <li><strong>Marius Hoggenmüller</strong><span>The University of Sydney</span></li>
+          <li><strong>James Pierce</strong><span>University of Washington</span></li>
+          <li><strong>Malte Jung</strong><span>Cornell University</span></li>
+          <li><strong>Keith Evan Green</strong><span>Cornell University</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-content">
+        <h2>Contact</h2>
+        <p>Questions? Email Borui Wang at <a href="mailto:bw559@cornell.edu">bw559@cornell.edu</a>.</p>
+      </div>
+    </section>
+
+    <section class="site-footer">
+      <div class="section-content">
+        <p>Robots With Nothing to Do is a workshop at the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI 2027), March 8–12, 2027, Santa Clara, CA, USA.</p>
+      </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>Robots With Nothing to Do · A workshop at the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI 2027), March 8–12, 2027, Santa Clara, CA, USA.</p>
-  </footer>
 </body>
 </html>

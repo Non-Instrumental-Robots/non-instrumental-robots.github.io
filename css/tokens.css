@@ -1,0 +1,109 @@
+/* Mint Nord — generated from tokens.json */
+:root, [data-theme="light"] {
+  --polar-100: #27302d;
+  --polar-200: #313b37;
+  --polar-300: #3c4742;
+  --polar-400: #47534e;
+  --snow-100: #f2f8f5;
+  --snow-200: #e2efe8;
+  --snow-300: #fafcfb;
+  --frost-sage: #86c4bf;
+  --frost-sky: #9fd3bc;
+  --frost-ocean: #6aad91;
+  --frost-deep: #3a8467;
+  --aurora-red: #d4606b;
+  --aurora-orange: #e48a6a;
+  --aurora-yellow: #f2cd7e;
+  --aurora-green: #a2cc86;
+  --aurora-purple: #b98abd;
+  --mountain-100: #bb9878;
+  --mountain-200: #78524d;
+  --mountain-300: #8a4545;
+  --off-black: #27302d;
+  --off-white: #fafcfb;
+  --color-bg: var(--snow-100);
+  --color-surface: #ffffff;
+  --color-chip: var(--snow-200);
+  --color-text: var(--polar-400);
+  --color-text-strong: var(--polar-200);
+  --color-text-muted: var(--polar-300);
+  --color-text-inverse: var(--snow-100);
+  --color-fill-strong: var(--polar-100);
+  --color-link: var(--mountain-200);
+  --color-link-ink: var(--snow-300);
+  --color-label: var(--mountain-300);
+  --color-accent: var(--frost-deep);
+  --color-focus: var(--frost-deep);
+  --color-highlight: var(--aurora-yellow);
+  --color-success: var(--aurora-green);
+  --color-rule-section: rgba(41, 48, 44, .1);
+  --card-shadow: 0 1px 2px rgba(41, 48, 44, .06), 0 8px 24px -12px rgba(41, 48, 44, .25);
+  --card-shadow-hover: 0 2px 4px rgba(41, 48, 44, .08), 0 22px 40px -18px rgba(41, 48, 44, .4);
+  --button-shadow: 0 16px 26px -14px rgba(41, 48, 44, .7);
+}
+:root {
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --radius-link: 3px;
+  --radius-photo: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --text-h1: 5rem;
+  --text-h2: 4rem;
+  --text-h3: 2.25rem;
+  --text-h4: 1.5rem;
+  --text-h3-sm: 1.6rem;
+  --text-stat: 3rem;
+  --text-quote: 1.35rem;
+  --text-link: 1.25rem;
+  --text-lead: 1.15rem;
+  --text-intro: 1.2rem;
+  --text-body: 1rem;
+  --text-small: .9rem;
+  --text-note: .85rem;
+  --text-label: .75rem;
+  --leading-tight: 1.2;
+  --leading-body: 1.6;
+  --leading-loose: 1.75;
+  --tracking-label: .12em;
+  --measure: 52rem;
+  --measure-narrow: 44rem;
+  --page-max: 1280px;
+  --section-pad: 3rem;
+  --lift-button: -3px;
+  --lift-card: -4px;
+  --breakpoint-nav: 700px;
+  --breakpoint-mobile: 768px;
+  --breakpoint-stack: 1100px;
+  --font-display: "Josefin Sans", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-link: "Forum", serif;
+  --font-accent: "Raleway", sans-serif;
+}
+.text-h1 { font-family: var(--font-display); font-size: 5rem; line-height: 1.2; font-weight: 100; }
+.text-h2 { font-family: var(--font-display); font-size: 4rem; line-height: 1.2; font-weight: 100; }
+.text-h3 { font-family: var(--font-display); font-size: 2.25rem; line-height: 1.2; font-weight: 100; }
+.text-h4 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; font-weight: 100; }
+.text-h3-sm { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; font-weight: 100; }
+.text-stat { font-family: var(--font-display); font-size: 3rem; line-height: 1; font-weight: 200; }
+.text-intro { font-family: var(--font-body); font-size: 1.2rem; line-height: 1.7; font-weight: 400; }
+.text-lead { font-family: var(--font-body); font-size: 1.15rem; line-height: 1.7; font-weight: 400; }
+.text-body { font-family: var(--font-body); font-size: 1rem; line-height: 1.6; font-weight: 400; }
+.text-small { font-family: var(--font-body); font-size: .9rem; line-height: 1.6; font-weight: 400; }
+.text-note { font-family: var(--font-body); font-size: .85rem; line-height: 1.6; font-weight: 400; }
+.text-label { font-family: var(--font-body); font-size: .75rem; line-height: 1.6; font-weight: 600; letter-spacing: .12em; }
+.text-link { font-family: var(--font-link); font-size: 1.25rem; line-height: 1.6; font-weight: 400; }
+.text-subtitle { font-family: var(--font-accent); font-size: 1rem; line-height: 1.6; font-weight: 300; }
+.text-quote { font-family: var(--font-accent); font-size: 1.35rem; line-height: 1.5; font-weight: 300; font-style: italic; }
