@@ -1,0 +1,645 @@
+@import url("https://fonts.googleapis.com/css2?family=Forum&family=Josefin+Sans:wght@100..700&family=Poppins:wght@300;400;500;600;700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* ==========================================================
+   Mint Nord: stylesheet (from css/base.css, css/components.css,
+   css/ambient.css at 7HE-W0R1D/mint-nord-design-system@1962be7).
+   Loads after tokens.css, which declares the colours, shadows, space,
+   radius, text scale, layout and font tokens.
+   Declared here: only what tokens.json cannot hold.
+   ========================================================== */
+:root {
+    /* Hairlines tinted from the current text colour (color-mix) */
+    --color-rule:          color-mix(in srgb, currentColor 12%, transparent);  /* hairlines between rows */
+    --color-rule-strong:   color-mix(in srgb, currentColor 18%, transparent);  /* spec-list rules */
+
+    /* ---------- Motion ---------- */
+    --ease-out:    cubic-bezier(.2, .7, .2, 1);
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);  /* slight overshoot, buttons + arrows */
+
+    --dur-press:    .12s;
+    --dur-color:    .2s;
+    --dur-card:     .35s;
+    --dur-link:     .4s;
+    --dur-button:   .45s;
+    --dur-image:    .6s;
+    --dur-reveal:   .7s;
+    --dur-entrance: .9s;
+    --stagger:      .12s;
+}
+
+/* ==========================================================
+   Mint Nord: base
+   Reset, type, links, focus, selection, reduced motion.
+   ========================================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+}
+
+/* One background per page. Sections never get their own fill. */
+body {
+    font-family: var(--font-body);
+    line-height: var(--leading-body);
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 100;
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-4);
+}
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: var(--text-h4); }
+
+p {
+    font-size: var(--text-body);
+    margin-bottom: var(--space-4);
+}
+
+.subtitle {
+    font-family: var(--font-accent);
+    font-weight: 300;
+    margin-bottom: var(--space-4);
+}
+.note { font-size: var(--text-note); }
+.lead {
+    font-size: var(--text-lead);
+    line-height: 1.7;
+    max-width: var(--measure);
+    margin-bottom: var(--space-8);
+}
+
+::selection { background: var(--color-highlight); color: var(--polar-100); }
+
+/* ---------- Links ----------
+   A hairline underline at rest. On hover it rises into a soft rounded fill
+   and the text turns light.
+   - background-size (not box-shadow) so a 3-letter link and a sentence take
+     the same time.
+   - Two layers: the fill spans the padding; the underline sits under the
+     text only (content-box).
+   - box-decoration-break: clone gives each wrapped line its own fill.
+   Knobs: --link, --link-ink, --link-line (0 hides the underline, as in nav). */
+a {
+    --link: var(--color-link);
+    --link-ink: var(--color-link-ink);
+    --link-line: 1px;
+    font-family: var(--font-link);
+    font-size: var(--text-link);
+    color: var(--link);
+    text-decoration: none;
+    margin: 0 -.25rem;
+    padding: 0 .25rem;
+    border-radius: var(--radius-link);
+    background-image:
+        linear-gradient(var(--link), var(--link)),
+        linear-gradient(color-mix(in srgb, var(--link) 40%, transparent),
+                        color-mix(in srgb, var(--link) 40%, transparent));
+    background-repeat: no-repeat;
+    background-origin: padding-box, content-box;
+    background-position: 0 100%, 0 100%;
+    background-size: 100% 0, 100% var(--link-line);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    /* leaving: text stays light until the fill has dropped below it */
+    transition: background-size var(--dur-link) var(--ease-out), color var(--dur-color) ease .12s;
+}
+/* Only on devices that really hover: phones keep :hover stuck after a tap */
+@media (hover: hover) {
+    a:hover {
+        background-size: 100% 100%, 100% var(--link-line);
+        color: var(--link-ink);
+        transition: background-size var(--dur-link) var(--ease-out), color var(--dur-color) ease;
+    }
+}
+a:focus-visible,
+a:active {
+    background-size: 100% 100%, 100% var(--link-line);
+    color: var(--link-ink);
+}
+a:active { transition-duration: .1s; }
+
+/* Long unbreakable strings (email, DOIs) wrap instead of scrolling sideways */
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* ---------- Entrance + reveal ---------- */
+@keyframes fade-up {
+    from { opacity: 0; translate: 0 18px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+.enter { animation: fade-up var(--dur-entrance) var(--ease-out) both; }
+.enter-2 { animation-delay: var(--stagger); }
+.enter-3 { animation-delay: calc(var(--stagger) * 2); }
+
+/* Scroll reveal is driven by js/reveal.js (IntersectionObserver).
+   CSS view() timelines left content invisible in Safari after #hash jumps. */
+html .will-reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity var(--dur-reveal) var(--ease-out), translate var(--dur-reveal) var(--ease-out),
+                transform var(--dur-card) var(--ease-out), box-shadow var(--dur-card) var(--ease-out);
+}
+html .will-reveal.is-visible { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ---------- Mobile floors ---------- */
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.6rem; }
+    .note { font-size: 1rem; }   /* body copy never under 16px */
+}
+
+/* ==========================================================
+   Mint Nord: components
+
+   The one rule: card styling (white panel, shadow, hover lift) is ONLY
+   for things you can click. Everything else is organised with rules,
+   dividers, numbering and type.
+   ========================================================== */
+
+/* ---------- Layout ---------- */
+section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--section-pad);
+}
+section h2 { margin-bottom: var(--space-12); }
+body > section + section,
+main > section + section { border-top: 1px solid var(--color-rule-section); }
+
+.section-content {
+    max-width: min(var(--page-max), calc(100vw - 6rem));
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-12);
+}
+.site-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 100;
+    color: var(--color-text-strong);
+    margin: 0;
+}
+/* Name links home but looks like plain text */
+.site-title a, .site-title a:hover {
+    font: inherit; color: inherit; margin: 0; padding: 0; background: none; transition: none;
+}
+.nav-links { display: flex; gap: var(--space-8); list-style: none; }
+.nav-links a { --link-line: 0px; padding: 0 .5rem; }   /* fill on hover, no resting underline */
+
+@media (max-width: 700px) {
+    .navbar { flex-wrap: wrap; row-gap: .75rem; padding: 1.5rem 1.25rem; }
+    .site-title { flex-basis: 100%; white-space: nowrap; }
+    .nav-links { flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .nav-links a { font-size: 1.1rem; }
+}
+
+/* ---------- Button (link styled as a button) ----------
+   Fill sweeps left to right, button springs up, arrow slides and turns yellow. */
+.btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    margin: 0;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    background-color: var(--color-bg);
+    background-image: none;   /* not the link underline/fill */
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 0 var(--color-fill-strong), 0 0 0 0 transparent;
+    transition: box-shadow var(--dur-button) var(--ease-out),
+                transform var(--dur-button) var(--ease-spring),
+                color .3s ease;
+}
+.btn.dark { background-color: var(--color-text); color: var(--color-text-inverse); }
+.btn .arrow {
+    display: inline-block;
+    transition: transform var(--dur-button) var(--ease-spring), color .3s ease;
+}
+@media (hover: hover) {
+    .btn:hover {
+        box-shadow: inset 20rem 0 0 0 var(--color-fill-strong), var(--button-shadow);
+        color: var(--color-text-inverse);
+        transform: translateY(var(--lift-button));
+    }
+    .btn:hover .arrow { transform: translateX(6px); color: var(--color-highlight); }
+}
+.btn:focus-visible {
+    box-shadow: inset 20rem 0 0 0 var(--color-fill-strong);
+    color: var(--color-text-inverse);
+}
+.btn:focus-visible .arrow { transform: translateX(6px); color: var(--color-highlight); }
+.btn:active {
+    transform: translateY(0) scale(.97);
+    box-shadow: inset 20rem 0 0 0 var(--color-fill-strong), 0 6px 12px -8px rgba(41, 48, 44, .6);
+    transition-duration: var(--dur-press);
+}
+
+/* ---------- Tags (static labels: no hover, not links) ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
+.tag {
+    background-color: var(--color-chip);
+    color: var(--color-text);
+    padding: .25rem .7rem;
+    border-radius: var(--radius-pill);
+    font-size: .875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: default;
+}
+
+/* ---------- Status pill with live dot ---------- */
+@keyframes pulse-dot {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 70%, transparent); }
+    70%  { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: var(--text-note);
+    font-weight: 500;
+    background-color: var(--color-chip);
+    color: var(--color-text-muted);
+    padding: .35rem .75rem;
+    border-radius: 2rem;
+}
+.status::before {
+    content: "";
+    flex: 0 0 auto;
+    width: .5rem; height: .5rem;
+    border-radius: 50%;
+    background: var(--color-success);
+    animation: pulse-dot 2.4s ease-out infinite;
+}
+/* Strong variant: dark fill, for the one message that must be seen */
+.status.strong {
+    font-size: .95rem;
+    border-radius: var(--radius-md);
+    background: var(--color-text-strong);
+    color: var(--color-text-inverse);
+}
+.status.strong strong { font-weight: 600; }
+
+/* ---------- Clickable card (stretched link) ----------
+   The whole card is the target via a::after. Only use when the card links somewhere. */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-8);
+}
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: .75rem .75rem 1.25rem;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--dur-card) var(--ease-out), box-shadow var(--dur-card) var(--ease-out);
+}
+.card:hover { transform: translateY(var(--lift-card)); box-shadow: var(--card-shadow-hover); }
+.card:focus-within { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.card > img,
+.card > .card-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+    transition: transform var(--dur-image) var(--ease-out);
+}
+.card:hover > img { transform: scale(1.02); }
+.card-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--polar-400), var(--frost-deep));
+    color: var(--snow-300);
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: 2rem;
+}
+.card h3, .card p, .card a, .card .card-tag { margin-left: .5rem; margin-right: .5rem; }
+.card h3 { font-size: var(--text-h3-sm); margin-bottom: .5rem; }
+.card p { font-size: var(--text-small); margin-bottom: .5rem; }
+.card .card-tag {
+    align-self: flex-start;
+    font-size: .72rem;
+    background: var(--color-chip);
+    color: var(--color-text-muted);
+    padding: .25rem .65rem;
+    border-radius: var(--radius-md);
+    margin-bottom: .5rem;
+}
+.card a { font-size: 1.1rem; margin-top: auto; align-self: flex-start; }
+.card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+@media (hover: hover) {
+    .card:hover a { background-size: 100% 100%, 100% var(--link-line); color: var(--link-ink); }
+}
+
+/* ---------- Feature (non-clickable project block) ----------
+   Image + text. No card look: only the button inside is a link. */
+.feature { display: flex; gap: var(--space-8); align-items: center; }
+.feature-image { flex: 0 0 60%; border-radius: var(--radius-xl); overflow: hidden; }
+.feature-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+.feature-info {
+    flex: 1; min-width: 0; padding: var(--space-16);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.feature-info h2 { font-size: clamp(2.5rem, 4.5vw, 4rem); overflow-wrap: anywhere; margin-bottom: 1rem; }
+.title-rule::after {
+    content: ""; display: block;
+    width: 2.5rem; height: 2px;
+    margin: .9rem auto 0;
+    background: var(--color-link);
+}
+@media (max-width: 1100px) {
+    .feature { flex-direction: column; align-items: stretch; }
+    .feature-info { padding: 0; align-items: flex-start; text-align: left; }
+    .title-rule::after { margin-left: 0; }
+}
+
+/* ---------- Spec list (role / methods / outcome) ---------- */
+.spec-list {
+    list-style: none;
+    margin: 0 0 2rem;
+    font-size: var(--text-note);
+    max-width: 26rem;
+    text-align: left;
+    border-top: 1px solid var(--color-rule-strong);
+}
+.spec-list li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: .75rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--color-rule-strong);
+}
+.spec-list .label { font-weight: 600; color: var(--color-label); }
+
+/* ---------- Aside with a side rule ---------- */
+.aside-rule {
+    border-left: 2px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+    padding-left: var(--space-8);
+}
+@media (max-width: 768px) {
+    .aside-rule {
+        border-left: none;
+        border-top: 2px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+        padding: 1.5rem 0 0;
+    }
+}
+
+/* ---------- Dated list (news) ---------- */
+.dated-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+.dated-list li {
+    display: flex; gap: 2rem; align-items: baseline;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-rule);
+}
+.dated-list li:last-child { border-bottom: none; }
+.dated-list .date {
+    flex: 0 0 5rem;
+    font-size: var(--text-note);
+    font-weight: 600;
+    color: var(--color-link);
+    white-space: nowrap;
+}
+.dated-list p { margin: 0; }
+@media (max-width: 768px) {
+    .dated-list li { flex-direction: column; gap: .25rem; }
+    .dated-list .date { font-size: .875rem; }
+}
+
+/* ---------- Numbered decisions ---------- */
+.decision-list { display: grid; gap: 1.5rem; margin: 2rem 0 1rem; counter-reset: decision; }
+.decision {
+    counter-increment: decision;
+    border-left: 3px solid var(--color-accent);
+    padding: .5rem 0 .5rem 1.5rem;
+}
+.decision h3 { font-size: var(--text-h3-sm); margin-bottom: .75rem; }
+.decision h3::before {
+    content: counter(decision, decimal-leading-zero);
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    margin-bottom: .35rem;
+    color: var(--color-link);
+}
+.decision p { margin-bottom: .5rem; }
+.decision .label {
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-right: .4rem;
+    color: var(--color-text-muted);
+}
+
+/* ---------- Stats ---------- */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-8);
+    margin: 2rem 0;
+}
+.stat { border-top: 2px solid color-mix(in srgb, currentColor 25%, transparent); padding-top: 1rem; }
+.stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: var(--text-stat);
+    line-height: 1;
+    margin-bottom: .5rem;
+    color: var(--color-accent);
+}
+.stat span { font-size: var(--text-small); line-height: 1.5; }
+@media (max-width: 768px) { .stat strong { font-size: 2.4rem; } }
+
+/* ---------- Pull quote ---------- */
+.pull-quote {
+    position: relative;
+    font-family: var(--font-accent);
+    font-size: var(--text-quote);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 46rem;
+    margin: 2rem 0;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--color-highlight);
+}
+.pull-quote::before {
+    content: "\201C";
+    position: absolute; left: -.15rem; top: -1.4rem;
+    font-family: var(--font-display);
+    font-size: 4rem; line-height: 1;
+    color: var(--color-highlight);
+    opacity: .6;
+    pointer-events: none;
+}
+.pull-quote cite {
+    display: block;
+    font-family: var(--font-body);
+    font-size: .8rem;
+    font-style: normal;
+    margin-top: .5rem;
+    opacity: .9;
+}
+
+/* ---------- Reflection columns (coloured top rules) ---------- */
+.reflection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-10);
+}
+.reflection-grid > div { border-top: 3px solid var(--aurora-green); padding-top: 1.25rem; }
+.reflection-grid > div:nth-child(2) { border-top-color: var(--aurora-orange); }
+.reflection-grid > div:nth-child(3) { border-top-color: var(--frost-ocean); }
+.reflection-grid h3 { font-size: var(--text-h3-sm); }
+
+/* ---------- Figures ---------- */
+.figure { margin: 2.5rem 0; }
+.figure.narrow { max-width: var(--measure-narrow); }
+.figure img, .figure video {
+    width: 100%; height: auto; display: block;
+    border-radius: var(--radius-lg);
+}
+.figure figcaption, .figure-row figcaption {
+    font-size: var(--text-note);
+    line-height: 1.5;
+    margin-top: .75rem;
+    opacity: .9;   /* stays AA over the ambient background */
+}
+.figure-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-8);
+    margin: 2.5rem 0;
+}
+.figure-row figure { margin: 0; }
+.figure-row img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+    border-radius: var(--radius-lg);
+}
+.figure-row.contain img { object-fit: contain; background: var(--snow-300); }
+@media (max-width: 768px) {
+    .figure figcaption, .figure-row figcaption { font-size: .9rem; }
+}
+
+/* Zoomable images are clickable, so they lift */
+img.zoomable { cursor: zoom-in; transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+img.zoomable:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
+
+/* ---------- Prev / next ---------- */
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Mobile: tap targets + layout ---------- */
+@media (max-width: 768px) {
+    section { padding: 2.5rem 1rem; }
+    section h2 { margin-bottom: 2rem; }
+    .section-content { max-width: calc(100vw - 2rem); }
+    .spec-list, .card p { font-size: 1rem; }
+    .card .card-tag, .status { font-size: .875rem; }
+    .nav-links a, .pager a { display: inline-block; padding-top: .5rem; padding-bottom: .5rem; }  /* ~44px */
+}
+
+/* ==========================================================
+   Mint Nord: ambient background (pair with scripts/ambient.js)
+   Soft mint blobs drift slowly and lean toward the mouse; a faint
+   light trails the cursor. Tints peak at 25% so links (mountain-200)
+   stay at 4.5:1+ where blobs overlap. Decorative only.
+   ========================================================== */
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.ambient .blob {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    will-change: transform;
+    /* --mx/--my run -1..1 (set by JS); --depth sets how far each blob leans */
+    translate: calc(var(--mx, 0) * var(--depth)) calc(var(--my, 0) * var(--depth));
+}
+.ambient .blob-a {
+    --depth: 6vw;
+    top: -25vmax; left: -15vmax;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--frost-sky) 25%, transparent), transparent);
+    animation: drift-a 38s ease-in-out infinite alternate;
+}
+.ambient .blob-b {
+    --depth: -8vw;   /* opposite direction: a sense of depth */
+    top: 20vh; right: -30vmax;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--frost-sage) 25%, transparent), transparent);
+    animation: drift-b 46s ease-in-out infinite alternate;
+}
+.ambient .blob-c {
+    --depth: 4vw;
+    bottom: -35vmax; left: 10vw;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--frost-ocean) 25%, transparent), transparent);
+    animation: drift-c 54s ease-in-out infinite alternate;
+}
+@keyframes drift-a { from { transform: translate(0, 0) scale(1); }    to { transform: translate(12vw, 10vh) scale(1.12); } }
+@keyframes drift-b { from { transform: translate(0, 0) scale(1.05); } to { transform: translate(-14vw, -8vh) scale(.95); } }
+@keyframes drift-c { from { transform: translate(0, 0) scale(1); }    to { transform: translate(18vw, -12vh) scale(1.1); } }
+
+.ambient .cursor-glow {
+    position: absolute;
+    top: -300px; left: -300px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--frost-sky) 16%, transparent), transparent);
+    opacity: 0;
+    transition: opacity .8s ease;
+    will-change: translate;
+}
+.ambient.is-tracking .cursor-glow { opacity: 1; }
+
+/* Touch screens: let the layer scroll with the page. iOS 26 Safari paints a
+   solid band behind its glass bars when a fixed layer touches the edges. */
+@media (hover: none) {
+    body { position: relative; }
+    .ambient { position: absolute; }
+}
+@media print { .ambient { display: none; } }
