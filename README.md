@@ -4,7 +4,7 @@ Static site for the HRI 2027 workshop "Robots With Nothing to Do: A Workshop on 
 
 Styled with the Mint Nord design system.
 
-- `index.html`: all page content (one page with sections).
+- `index.html` (Home), `schedule.html`, `submit.html`, `participants.html`: the four pages. Each repeats the same head, nav and footer, so change those on all four.
 - `css/tokens.css`, `css/mint-nord.css`: Mint Nord tokens and component styles, copied unchanged from the design system. Update them from the design system rather than editing here.
 - `css/site.css`: this site's layout, using Mint Nord tokens only.
 - `js/reveal.js`, `js/ambient.js`: Mint Nord scroll reveal and ambient background (both off under reduced motion).
