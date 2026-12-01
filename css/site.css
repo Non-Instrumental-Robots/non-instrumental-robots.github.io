@@ -121,3 +121,9 @@ section h3 { margin-top: var(--space-10); }
     .dated-list p { font-size: 1rem; }
     .people span { font-size: .875rem; }
 }
+
+/* Current page in the nav: keep the resting underline */
+.nav-links a[aria-current="page"] { --link-line: 1px; }
+
+/* Sub-pages: the first h3 after the lead sits closer */
+#submit .lead + h3 { margin-top: var(--space-6); }
