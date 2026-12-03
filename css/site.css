@@ -147,3 +147,31 @@ section h3 { margin-top: var(--space-10); }
     .countdown .stat strong { font-size: 1.6rem; }
     .countdown .stat span { font-size: .875rem; }
 }
+
+/* ---------- Button sweep, smoothed ----------
+   Mint Nord sweeps the fill with an inset box-shadow, but browsers don't
+   animate that shadow, so the whole button turned dark at once. Here the
+   same dark fill grows from the left as a background, with a gentle start,
+   and the text colour follows as the fill passes. */
+.btn {
+    background-image: linear-gradient(var(--color-fill-strong), var(--color-fill-strong));
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 0% 100%;
+    box-shadow: 0 0 0 0 transparent;
+    transition: background-size .55s cubic-bezier(.45, 0, .2, 1),
+                box-shadow var(--dur-button) var(--ease-out),
+                transform var(--dur-button) var(--ease-spring),
+                color .25s ease .15s;
+}
+@media (hover: hover) {
+    .btn:hover {
+        background-size: 100% 100%;
+        box-shadow: var(--button-shadow);
+    }
+}
+.btn:focus-visible { background-size: 100% 100%; box-shadow: none; }
+.btn:active {
+    background-size: 100% 100%;
+    box-shadow: 0 6px 12px -8px rgba(41, 48, 44, .6);
+}
