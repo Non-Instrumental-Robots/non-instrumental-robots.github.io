@@ -130,3 +130,19 @@ section h3 { margin-top: var(--space-10); }
 
 .site-footer p + p { margin-top: var(--space-2); }
 .site-footer a { font-size: 1.05rem; }
+
+/* ---------- Deadline countdown (Stat component) ---------- */
+.countdown { margin: var(--space-8) 0 0; max-width: 30rem; }
+.countdown-label {
+    font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label);
+    text-transform: uppercase; color: var(--color-label); margin-bottom: var(--space-3);
+}
+.countdown-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.countdown .stat strong { font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
+.countdown .stat span { font-size: var(--text-note); color: var(--color-text-muted); }
+.countdown-closed { margin: 0; }
+#dates .countdown { margin: 0 0 var(--space-8); }
+@media (max-width: 768px) {
+    .countdown-units { gap: var(--space-4); }
+    .countdown .stat strong { font-size: 2rem; }
+}

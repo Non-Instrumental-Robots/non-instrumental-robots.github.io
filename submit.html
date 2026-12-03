@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/site.css">
   <script src="js/reveal.js" defer></script>
   <script src="js/ambient.js" defer></script>
+  <script src="js/countdown.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -115,6 +116,16 @@
     <section id="dates">
       <div class="section-content">
         <h2>Key dates</h2>
+        <div class="countdown" data-deadline="2027-02-02T11:59:00Z" aria-live="off">
+          <p class="countdown-label">Submissions close in</p>
+          <div class="countdown-units">
+            <div class="stat"><strong data-unit="days">–</strong><span>days</span></div>
+            <div class="stat"><strong data-unit="hours">–</strong><span>hours</span></div>
+            <div class="stat"><strong data-unit="minutes">–</strong><span>minutes</span></div>
+            <div class="stat"><strong data-unit="seconds">–</strong><span>seconds</span></div>
+          </div>
+          <p class="countdown-closed note" hidden>Submissions are closed.</p>
+        </div>
         <p>All deadlines are 23:59 Anywhere on Earth (AoE).</p>
         <ul class="dated-list">
           <li><span class="date">Feb 1, 2027</span><p><strong>Submission deadline</strong></p></li>
