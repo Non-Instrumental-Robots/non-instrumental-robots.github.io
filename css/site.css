@@ -175,3 +175,7 @@ section h3 { margin-top: var(--space-10); }
     background-size: 100% 100%;
     box-shadow: 0 6px 12px -8px rgba(41, 48, 44, .6);
 }
+
+.section-content ol.measure { padding-left: 1.5rem; margin-bottom: var(--space-6); }
+.section-content ol.measure li { margin-bottom: var(--space-2); }
+.topics .decision a { font-size: 1.1rem; }
