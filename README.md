@@ -8,6 +8,7 @@ Styled with the Mint Nord design system.
 - `css/tokens.css`, `css/mint-nord.css`: Mint Nord tokens and component styles, copied unchanged from the design system. Update them from the design system rather than editing here.
 - `css/site.css`: this site's layout, using Mint Nord tokens only.
 - `js/reveal.js`, `js/ambient.js`: Mint Nord scroll reveal and ambient background (both off under reduced motion).
+- `js/eyes.js`: the Home robot's eyes glance toward the mouse, look away when it rests, and get dizzy if it shakes too fast (off under reduced motion and on touch screens).
 - `favicon.svg`: tab icon.
 - `.nojekyll`: tells GitHub Pages to serve the files as they are.
 
